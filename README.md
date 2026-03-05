@@ -23,8 +23,12 @@ Este projeto tem como objetivo ensinar iniciantes a trabalhar com **PDO** em PHP
 - `crud_php_bd.txt`  
   Script SQL para criar a **base de dados** e as tabelas necessárias para o funcionamento do sistema.
 
+- `criar-senhaHash.php`  
+  Script PHP para gerar a **senha criptografada** que deve ser usada ao adicionar usuários manualmente no banco de dados.
+
 - Outros arquivos complementares:  
   - CSS e JS para estilização e interatividade.  
+  - Arquivos de configuração para conexão com o banco de dados.
 
 ---
 
@@ -52,7 +56,8 @@ Este projeto tem como objetivo ensinar iniciantes a trabalhar com **PDO** em PHP
 
 3. **Segurança**  
    - Conexão com o banco utilizando PDO  
-   - Evita SQL Injection com **prepared statements**
+   - Evita SQL Injection com **prepared statements**  
+   - Senhas armazenadas de forma **criptografada** com `password_hash`
 
 ---
 
@@ -64,19 +69,31 @@ Este projeto tem como objetivo ensinar iniciantes a trabalhar com **PDO** em PHP
 2. **Configurar a conexão**  
    Altere as credenciais de acesso ao banco no arquivo de conexão (geralmente `conexao.php` ou dentro da classe `Usuario.php`).
 
-3. **Acessar o sistema**  
-   Abra o arquivo `index.php` no seu navegador e faça login.
+3. **Adicionar o primeiro usuário**  
+   Antes de fazer login no sistema pela primeira vez, é necessário adicionar manualmente um usuário no banco de dados:  
+   - Acesse `criar-senhaHash.php` no navegador:  
+     ```
+     http://localhost/crud-php/criar-senhaHash.php
+     ```  
+   - Use o hash gerado pelo script para inserir o usuário diretamente na tabela `usuarios` do banco de dados.
 
-4. **Gerenciar usuários**  
-   Após o login, você pode adicionar, editar, excluir e listar usuários.
+4. **Acessar o sistema**  
+   Abra o arquivo `index.php` no navegador e faça login com o usuário criado.
+
+5. **Gerenciar usuários**  
+   Após o login, você pode adicionar, editar, excluir e listar usuários pelo sistema.
 
 ---
 
 ## 📌 Observações
 
-- Este projeto é **educacional** e ideal para quem está começando a trabalhar com PHP e PDO.
+- Este projeto é **educacional** e ideal para quem está começando a trabalhar com PHP e PDO.  
 - Pode ser expandido para incluir funcionalidades como controle de permissões, páginas protegidas e melhorias no front-end.
 
-- [Documentação PDO PHP](https://www.php.net/manual/pt_BR/book.pdo.php)
-- [MySQL CREATE TABLE](https://dev.mysql.com/doc/refman/8.0/en/create-table.html)
+---
+
+## 🔗 Referências
+
+- [Documentação PDO PHP](https://www.php.net/manual/pt_BR/book.pdo.php)  
+- [MySQL CREATE TABLE](https://dev.mysql.com/doc/refman/8.0/en/create-table.html)  
 - Boas práticas de **CRUD seguro com PDO**
