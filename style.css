@@ -21,6 +21,40 @@ body {
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
 
+.main-header{
+    background:#007bff;
+    color:white;
+    padding:15px 30px;
+}
+
+.header-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    margin-left:15px;
+    font-weight:bold;
+}
+
+.menu a:hover{
+    text-decoration:underline;
+}
+
+.user-name{
+    margin-left:20px;
+    font-weight:bold;
+}
+
+.logout-btn{
+    background:#dc3545;
+    padding:6px 12px;
+    border-radius:4px;
+}
+
 /* Títulos */
 h1, h2 {
   text-align: center;
